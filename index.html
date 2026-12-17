@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Mayara Lima Nails — Agendamento</title>
+<meta name="description" content="Agende seu horário com Mayara Lima Nails: alongamento molde F1, manicure, pedicure e esmaltação em gel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf6f1; --card:#fffdfb; --ink:#472832; --muted:#8a6a72;
+    --rose:#b95c78; --rose-deep:#9c4360; --rose-soft:#f7e3e4; --blush:#fbf0ea;
+    --gold:#b98d4f; --gold-soft:#f3e7d3; --line:#eed8d2; --ok:#3d7a52;
+    --shadow:0 10px 30px rgba(156,67,96,.10);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-size:16px;line-height:1.45}
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 150px}
+
+  /* ---------- Hero ---------- */
+  .hero{margin:0 -16px;border-radius:0 0 32px 32px;background:linear-gradient(150deg,var(--rose-soft),var(--blush) 72%);padding:30px 22px 26px}
+  .hero-in{display:flex;align-items:center;gap:18px;max-width:760px;margin:0 auto}
+  .avatar{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;object-position:center 28%;border:3px solid #fff;box-shadow:0 8px 24px rgba(156,67,96,.28)}
+  .hero-text{min-width:0}
+  .hero-text .over{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--rose-deep)}
+  .hero-text h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2.2rem,8vw,3.4rem);line-height:.95;margin:2px 0 5px;font-weight:600}
+  .hero-text h1 em{font-style:italic;font-weight:500;color:var(--rose-deep)}
+  .hero-text p{margin:0;font-size:.98rem;color:#7c5560}
+  @media(max-width:480px){
+    .hero{padding:24px 18px 22px}
+    .hero-in{gap:14px}
+    .avatar{width:80px;height:80px}
+    .hero-text p{font-size:.92rem}
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.84rem;font-weight:500;min-height:36px;white-space:nowrap}
+  .chip svg{flex:none}
+  a.chip{color:var(--rose-deep);text-decoration:none}
+  .intro{color:var(--muted);margin:12px 2px 0;font-size:.98rem}
+  .intro strong{color:var(--ink);font-weight:600}
+
+  /* ---------- Steps ---------- */
+  .steps{display:flex;gap:6px;margin:22px 0 6px}
+  .step-dot{flex:1;background:none;border:0;padding:6px 0 0;text-align:left;color:var(--muted);min-height:44px}
+  .step-dot .track{display:block;height:4px;border-radius:99px;background:var(--line);margin-bottom:7px;transition:background .25s}
+  .step-dot .lbl{font-size:.78rem;white-space:nowrap;font-weight:500;letter-spacing:.02em}
+  .step-dot.active{color:var(--rose-deep)}
+  .step-dot.active .track,.step-dot.done .track{background:linear-gradient(90deg,var(--rose),var(--gold))}
+  .step-dot.done{color:var(--ink)}
+  .step-dot:disabled{cursor:default}
+  @media(max-width:480px){.step-dot .lbl{font-size:.7rem}.steps{gap:4px}}
+
+  section.panel{display:none;animation:fade .3s ease}
+  section.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){section.panel{animation:none}html{scroll-behavior:auto}}
+  h2{font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:600;margin:14px 0 2px}
+  h2 em{font-style:italic;color:var(--rose-deep)}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+
+  /* ---------- Services ---------- */
+  .services{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:620px){.services{grid-template-columns:1fr 1fr}}
+  .svc{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;min-height:44px;transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
+  .svc:hover{border-color:#e2b7c2}
+  .svc.sel{border-color:var(--rose);background:linear-gradient(180deg,#fff,#fdf1f0);box-shadow:var(--shadow)}
+  .svc .badge{position:absolute;top:-9px;right:14px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+  .svc h3{margin:0 34px 3px 0;font-size:1.05rem;font-weight:600}
+  .svc p{margin:0;color:var(--muted);font-size:.88rem;min-height:2.5em}
+  .svc .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .svc .dur{color:var(--muted);font-size:.86rem;display:inline-flex;gap:5px;align-items:center}
+  .svc .price{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;color:var(--rose-deep)}
+  .svc .check{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;background:#fff;transition:all .2s}
+  .svc.sel .check{background:var(--rose);border-color:var(--rose)}
+  .svc .check svg{opacity:0;transform:scale(.5);transition:all .2s}
+  .svc.sel .check svg{opacity:1;transform:scale(1)}
+
+  /* ---------- Calendar / times ---------- */
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(min-width:620px){.days{grid-template-columns:repeat(7,1fr)}}
+  .day{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 2px 9px;text-align:center;min-height:64px;transition:all .2s;color:var(--ink)}
+  .day .wd{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .day .dn{display:block;font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;line-height:1.1}
+  .day .mo{display:block;font-size:.72rem;color:var(--muted)}
+  .day.sel{background:linear-gradient(160deg,var(--rose),var(--rose-deep));border-color:var(--rose-deep);color:#fff;box-shadow:var(--shadow)}
+  .day.sel .wd,.day.sel .mo{color:#ffdfe8}
+  .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  @media(min-width:620px){.times{grid-template-columns:repeat(5,1fr)}}
+  .time{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 4px;font-weight:600;font-size:1rem;min-height:48px;transition:all .2s;color:var(--ink)}
+  .time.sel{background:linear-gradient(160deg,var(--rose),var(--rose-deep));border-color:var(--rose-deep);color:#fff;box-shadow:var(--shadow)}
+  .time:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+  .time.reservado{background:var(--rose-soft);border-color:#e8c3cc;color:var(--rose-deep);opacity:1;text-decoration:none;line-height:1.15}
+  .time.reservado small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .note{display:flex;gap:8px;align-items:flex-start;background:var(--blush);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem;color:#7c5560;margin-top:16px}
+  .note svg{flex:none;margin-top:2px}
+  .picked-line{font-weight:600;margin:18px 0 8px}
+  .picked-line span{color:var(--rose-deep)}
+
+  /* ---------- Form ---------- */
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:600;margin-bottom:7px;font-size:.95rem}
+  label .opt{color:var(--muted);font-weight:400}
+  input[type=text],input[type=tel],textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:1.05rem;color:var(--ink);min-height:52px;outline:none;transition:border-color .2s}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--rose)}
+  input.err{border-color:#c0392b}
+  .err-msg{display:none;color:#b03a2e;font-size:.88rem;margin-top:6px}
+  .err-msg.show{display:block}
+  .hint{color:var(--muted);font-size:.86rem;margin-top:6px}
+
+  /* ---------- Review ---------- */
+  .review{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:6px 18px;box-shadow:var(--shadow)}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+  .row:last-child{border-bottom:0}
+  .row .k{color:var(--muted);font-size:.9rem;flex:none}
+  .row .v{font-weight:600;text-align:right}
+  .row .v small{display:block;font-weight:400;color:var(--muted)}
+  .row.total .v{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--rose-deep)}
+  .edit-link{background:none;border:0;color:var(--rose-deep);font-weight:600;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- Success ---------- */
+  .success{text-align:center;padding-top:10px}
+  .success .seal{width:78px;height:78px;margin:8px auto 6px;border-radius:50%;background:linear-gradient(150deg,var(--rose-soft),var(--gold-soft));display:grid;place-items:center;color:var(--rose-deep)}
+  .msg-box{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;white-space:pre-wrap;font-size:.96rem;margin:18px 0 12px;box-shadow:var(--shadow)}
+  .btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#1faa55;color:#fff;text-decoration:none;font-weight:600;font-size:1.08rem;border-radius:16px;padding:16px;min-height:56px;box-shadow:0 10px 24px rgba(31,170,85,.28)}
+  .btn-ghost{width:100%;background:var(--card);border:1.5px solid var(--line);color:var(--rose-deep);font-weight:600;border-radius:16px;padding:14px;min-height:52px;margin-top:10px}
+
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:.82rem}
+  footer .name{font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:var(--ink);font-weight:600}
+
+  /* ---------- Bottom bar ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,251,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:20;
+       padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .summary{flex:1;min-width:0}
+  .summary .s1{font-weight:600;line-height:1.2;font-size:.95rem}
+  .summary .s2{color:var(--muted);font-size:.84rem;line-height:1.25}
+  .btn-back{background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-weight:600;border-radius:14px;padding:13px 18px;min-height:52px}
+  .btn-next{background:linear-gradient(120deg,var(--rose),var(--rose-deep));color:#fff;border:0;font-weight:600;font-size:1.05rem;border-radius:14px;padding:13px 26px;min-height:52px;box-shadow:0 10px 22px rgba(156,67,96,.30);transition:opacity .2s}
+  .btn-next:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
+  .bar.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-in">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Foto de Mayara Lima">
+      <div class="hero-text">
+        <div class="over">Nails Designer</div>
+        <h1>Mayara Lima <em>Nails</em></h1>
+        <p>Qualidade e agilidade em mesa — agende seu horário em menos de 1 minuto.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="chips">
+    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b95c78" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Seg a Sáb · 9h às 18h</span>
+    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b95c78" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Alongamento Molde F1</span>
+    <a class="chip" href="https://www.instagram.com/mayaralimanails_" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9c4360" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#9c4360"/></svg>@mayaralimanails_</a>
+  </div>
+
+  <p class="intro">Escolha o serviço, o dia e o horário. No final, seu agendamento chega <strong>prontinho no WhatsApp da Mayara</strong> — sem precisar ficar conversando.</p>
+
+  <nav class="steps" id="steps" aria-label="Etapas do agendamento"></nav>
+
+  <!-- ETAPA 1 · SERVIÇO -->
+  <section class="panel" id="panel-1">
+    <h2>Escolha o <em>serviço</em></h2>
+    <p class="sub">Toque no serviço que você quer fazer.</p>
+    <div class="services" id="services"></div>
+  </section>
+
+  <!-- ETAPA 2 · DIA E HORÁRIO -->
+  <section class="panel" id="panel-2">
+    <h2>Dia e <em>horário</em></h2>
+    <p class="sub">Atendimento de segunda a sábado, das 9h às 18h. Domingo fechado. Horário marcado como <strong>Reservado</strong> já está ocupado.</p>
+    <div class="days" id="days"></div>
+    <p class="picked-line" id="pickedLine"></p>
+    <div class="times" id="times"></div>
+    <div class="note">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b98d4f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <span id="durNote"></span>
+    </div>
+  </section>
+
+  <!-- ETAPA 3 · DADOS -->
+  <section class="panel" id="panel-3">
+    <h2>Seus <em>dados</em></h2>
+    <p class="sub">Só o nome e o WhatsApp para a Mayara confirmar seu horário.</p>
+    <div class="field">
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" placeholder="Ex.: Juliana Silva" autocomplete="name">
+      <div class="err-msg" id="errNome">Escreva seu nome para continuar.</div>
+    </div>
+    <div class="field">
+      <label for="fone">Seu WhatsApp</label>
+      <input type="tel" id="fone" placeholder="(11) 99999-9999" inputmode="numeric" autocomplete="tel">
+      <div class="err-msg" id="errFone">Confira o número: precisa ter DDD + 9 dígitos.</div>
+      <div class="hint">É para esse número que a Mayara confirma o agendamento.</div>
+    </div>
+    <div class="field">
+      <label for="obs">Observação <span class="opt">(opcional)</span></label>
+      <textarea id="obs" placeholder="Ex.: quero francesinha, tenho uma unha quebrada, primeira vez..."></textarea>
+    </div>
+  </section>
+
+  <!-- ETAPA 4 · CONFERIR -->
+  <section class="panel" id="panel-4">
+    <h2>Confira e <em>confirme</em></h2>
+    <p class="sub">Está tudo certo? Toque em confirmar e envie pelo WhatsApp.</p>
+    <div class="review" id="review"></div>
+    <button class="edit-link" type="button" data-goto="1">Alterar serviço, dia ou horário</button>
+    <div class="note">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b98d4f" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <span>Ao confirmar, abrimos o WhatsApp da Mayara com a mensagem do agendamento já montada. É só enviar. Se precisar remarcar, chame ela por lá.</span>
+    </div>
+  </section>
+
+  <!-- SUCESSO -->
+  <section class="panel" id="panel-5">
+    <div class="success">
+      <div class="seal"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Quase lá, <em id="successName">linda</em>!</h2>
+      <p class="sub">Seu agendamento está montado. Envie a mensagem abaixo no WhatsApp da Mayara para garantir seu horário.</p>
+    </div>
+    <div class="msg-box" id="msgBox"></div>
+    <a class="btn-wa" id="btnWhats" href="#" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.2-.31a8.08 8.08 0 0 1-1.24-4.31c0-4.47 3.64-8.11 8.12-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.48-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.25-.63.79-.77.95-.14.17-.29.19-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.69-.14-.24-.02-.37.11-.5.11-.11.24-.28.37-.43.12-.14.16-.24.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.17 1.73 2.65 4.2 3.71.59.26 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.44-.59 1.65-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+      Enviar no WhatsApp da Mayara
+    </a>
+    <button class="btn-ghost" type="button" id="btnCopy">Copiar mensagem do agendamento</button>
+    <button class="btn-ghost" type="button" id="btnAgain">Fazer outro agendamento</button>
+  </section>
+
+  <footer>
+    <div class="name">Mayara Lima Nails</div>
+    <div>@mayaralimanails_ · Segunda a sábado, 9h às 18h</div>
+    <div>Valores e horários a confirmar</div>
+  </footer>
+</div>
+
+<div class="bar" id="bottomBar">
+  <div class="bar-in">
+    <div class="summary">
+      <div class="s1" id="sum1">Escolha um serviço</div>
+      <div class="s2" id="sum2">para começar seu agendamento</div>
+    </div>
+    <button class="btn-back" id="btnBack" type="button" hidden>Voltar</button>
+    <button class="btn-next" id="btnNext" type="button" disabled>Continuar</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — troque aqui quando a Mayara passar os dados reais
+   whatsappLink: link do WhatsApp dela (hoje é o link da bio do Instagram).
+   Quando tiver o número, pode trocar por https://wa.me/5511999999999
+   ============================================================ */
+var CONFIG = {
+  whatsappLink: "https://wa.link/y793jn",
+  instagram: "https://www.instagram.com/mayaralimanails_",
+  abertura: 9,          // hora que abre
+  fechamento: 18,       // hora que fecha (o serviço precisa terminar até aqui)
+  diasParaFrente: 14    // quantos dias mostrar no calendário
+};
+
+/* ============================================================
+   HORÁRIOS JÁ RESERVADOS (lista manual, fácil de editar)
+   Para bloquear um horário que a Mayara já marcou por fora,
+   adicione uma linha assim:
+     { data:"2026-12-18", hora:10, dur:120 },
+   data = ano-mês-dia · hora = início · dur = duração em minutos.
+   Além desta lista, o agendamento confirmado neste aparelho
+   também fica salvo no navegador e o horário passa a aparecer
+   como "Reservado" aqui.
+   ============================================================ */
+var HORARIOS_OCUPADOS = [
+  // { data:"2026-12-18", hora:10, dur:120 },
+];
+var RESERVAS_KEY = "mayara-lima-nails-reservas-v1";
+
+var SERVICOS = [
+  { id:"f1",        nome:"Alongamento Molde F1",    desc:"Alongamento completo no molde F1, com acabamento natural e resistente.", preco:150, dur:120, badge:"Especialidade" },
+  { id:"manutencao",nome:"Manutenção",              desc:"Manutenção do alongamento: crescimento, estrutura e acabamento renovado.", preco:100, dur:90 },
+  { id:"banho",     nome:"Banho de Gel",            desc:"Camada de gel sobre a unha natural para fortalecer e dar brilho duradouro.", preco:90,  dur:90 },
+  { id:"esmaltacao",nome:"Esmaltação em Gel",       desc:"Esmalte em gel com secagem em cabine: cor linda por muito mais tempo.", preco:60,  dur:60 },
+  { id:"manicure",  nome:"Manicure",                desc:"Cutilagem, lixamento e esmaltação tradicional das mãos.", preco:35, dur:45 },
+  { id:"pedicure",  nome:"Pedicure",                desc:"Cutilagem, lixamento e esmaltação tradicional dos pés.", preco:40, dur:45 },
+  { id:"combo",     nome:"Manicure + Pedicure",     desc:"Mãos e pés completos no mesmo horário, com preço especial.", preco:65, dur:90, badge:"Combo" },
+  { id:"remocao",   nome:"Remoção de Alongamento",  desc:"Retirada segura do alongamento, sem danificar a unha natural.", preco:40, dur:40 }
+];
+
+var state = { step:1, servico:null, dia:null, hora:null, nome:"", fone:"", obs:"" };
+
+var WD = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+var WD_CURTO = ["dom","seg","ter","qua","qui","sex","sáb"];
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var MESES_CURTO = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+var STEP_LABELS = ["Serviço","Dia e horário","Seus dados","Confirmar"];
+
+function $(id){ return document.getElementById(id); }
+function money(v){ return "R$ " + v.toFixed(2).replace(".",","); }
+function durTxt(min){
+  if(min < 60) return min + " min";
+  var h = Math.floor(min/60), m = min % 60;
+  return m ? h + "h" + (m < 10 ? "0" : "") + m : h + "h";
+}
+function horaTxt(h){ return (h < 10 ? "0" : "") + h + ":00"; }
+function fimTxt(h, dur){
+  var t = h*60 + dur, hh = Math.floor(t/60), mm = t % 60;
+  return (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+}
+function diaTxt(d){
+  return WD[d.getDay()] + ", " + d.getDate() + " de " + MESES[d.getMonth()];
+}
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function mesmoDia(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function dataChave(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+
+/* Reservas confirmadas neste aparelho (salvas no navegador) */
+function reservasLocais(){
+  try {
+    var lista = JSON.parse(localStorage.getItem(RESERVAS_KEY) || "[]");
+    if(!Array.isArray(lista)) return [];
+    var hoje = dataChave(new Date());
+    return lista.filter(function(r){
+      return r && typeof r.data === "string" && typeof r.hora === "number" && r.data >= hoje;
+    });
+  } catch(e){ return []; }
+}
+function salvarReservaLocal(){
+  if(!state.dia || state.hora === null || !state.servico) return;
+  var lista = reservasLocais();
+  lista.push({ data:dataChave(state.dia), hora:state.hora, dur:state.servico.dur });
+  try { localStorage.setItem(RESERVAS_KEY, JSON.stringify(lista)); } catch(e){}
+}
+/* Um horário está reservado se o serviço escolhido encostar em
+   algum horário ocupado (lista manual + reservas deste aparelho). */
+function horarioReservado(dia, h){
+  if(!dia) return false;
+  var chave = dataChave(dia);
+  var inicio = h * 60, fim = inicio + (state.servico ? state.servico.dur : 60);
+  return HORARIOS_OCUPADOS.concat(reservasLocais()).some(function(r){
+    if(r.data !== chave) return false;
+    var rInicio = r.hora * 60, rFim = rInicio + (r.dur || 60);
+    return inicio < rFim && rInicio < fim;
+  });
+}
+
+/* ---------- Etapas ---------- */
+function renderSteps(){
+  var nav = $("steps"); nav.innerHTML = "";
+  STEP_LABELS.forEach(function(lbl, i){
+    var n = i + 1;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "step-dot" + (state.step === n ? " active" : (state.step > n ? " done" : ""));
+    b.disabled = !(n < state.step && state.step <= 4);
+    b.innerHTML = '<span class="track"></span><span class="lbl">' + n + ". " + lbl + "</span>";
+    b.addEventListener("click", function(){ goTo(n); });
+    nav.appendChild(b);
+  });
+  $("steps").style.display = state.step === 5 ? "none" : "flex";
+}
+
+function goTo(n){
+  state.step = n;
+  [1,2,3,4,5].forEach(function(i){ $("panel-" + i).classList.toggle("show", i === n); });
+  renderSteps(); updateBar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Etapa 1: serviços ---------- */
+function renderServicos(){
+  var box = $("services"); box.innerHTML = "";
+  SERVICOS.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "svc" + (state.servico && state.servico.id === s.id ? " sel" : "");
+    b.setAttribute("aria-pressed", state.servico && state.servico.id === s.id ? "true" : "false");
+    b.innerHTML =
+      (s.badge ? '<span class="badge">' + s.badge + "</span>" : "") +
+      '<span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
+      "<h3>" + s.nome + "</h3><p>" + s.desc + "</p>" +
+      '<div class="meta"><span class="dur"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + durTxt(s.dur) + '</span><span class="price">' + money(s.preco) + "</span></div>";
+    b.addEventListener("click", function(){
+      var trocou = !state.servico || state.servico.id !== s.id;
+      state.servico = s;
+      if(trocou && state.hora !== null && !horaValida(state.dia, state.hora)) state.hora = null;
+      renderServicos(); renderTimes(); updateBar();
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ---------- Etapa 2: dias e horários ---------- */
+function diasDisponiveis(){
+  var dias = [], hoje = new Date();
+  for(var i = 0; dias.length < CONFIG.diasParaFrente && i < 40; i++){
+    var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i);
+    if(d.getDay() === 0) continue; // domingo fechado
+    dias.push(d);
+  }
+  return dias;
+}
+function horaValida(dia, h){
+  if(!dia || !state.servico) return false;
+  if(horarioReservado(dia, h)) return false;
+  if(h * 60 + state.servico.dur > CONFIG.fechamento * 60) return false;
+  var agora = new Date();
+  if(mesmoDia(dia, agora) && h <= agora.getHours()) return false; // horário já passou
+  return true;
+}
+function renderDias(){
+  var box = $("days"); box.innerHTML = "";
+  diasDisponiveis().forEach(function(d){
+    var b = document.createElement("button");
+    b.type = "button";
+    var sel = state.dia && mesmoDia(state.dia, d);
+    b.className = "day" + (sel ? " sel" : "");
+    b.setAttribute("aria-pressed", sel ? "true" : "false");
+    b.setAttribute("aria-label", cap(diaTxt(d)));
+    b.innerHTML = '<span class="wd">' + WD_CURTO[d.getDay()] + '</span><span class="dn">' + d.getDate() + '</span><span class="mo">' + MESES_CURTO[d.getMonth()] + "</span>";
+    b.addEventListener("click", function(){
+      state.dia = d;
+      if(state.hora !== null && !horaValida(d, state.hora)) state.hora = null;
+      renderDias(); renderTimes(); updateBar();
+    });
+    box.appendChild(b);
+  });
+}
+function renderTimes(){
+  var box = $("times"); box.innerHTML = "";
+  if(!state.dia){
+    $("pickedLine").innerHTML = "Escolha um dia para ver os horários";
+    $("durNote").textContent = state.servico
+      ? state.servico.nome + " dura cerca de " + durTxt(state.servico.dur) + ". Os horários mostrados já consideram esse tempo, para terminar até as 18h."
+      : "Os horários mostrados consideram a duração do serviço escolhido.";
+    return;
+  }
+  $("pickedLine").innerHTML = "Horários de <span>" + cap(diaTxt(state.dia)) + "</span>";
+  var algum = false;
+  for(var h = CONFIG.abertura; h < CONFIG.fechamento; h++){
+    if(state.servico && h * 60 + state.servico.dur > CONFIG.fechamento * 60) continue;
+    var b = document.createElement("button");
+    b.type = "button";
+    var valido = horaValida(state.dia, h);
+    var reservado = horarioReservado(state.dia, h);
+    if(valido) algum = true;
+    b.className = "time" + (state.hora === h ? " sel" : "") + (reservado ? " reservado" : "");
+    if(reservado){
+      b.innerHTML = horaTxt(h) + "<small>Reservado</small>";
+      b.setAttribute("aria-label", horaTxt(h) + ", horário reservado");
+    } else {
+      b.textContent = horaTxt(h);
+    }
+    b.disabled = !valido;
+    b.setAttribute("aria-pressed", state.hora === h ? "true" : "false");
+    (function(hora){
+      b.addEventListener("click", function(){ state.hora = hora; renderTimes(); updateBar(); });
+    })(h);
+    box.appendChild(b);
+  }
+  if(!algum && box.children.length === 0){
+    box.innerHTML = '<p class="sub" style="grid-column:1/-1">Não há mais horários neste dia. Escolha outro dia acima.</p>';
+  }
+  $("durNote").textContent = state.servico
+    ? state.servico.nome + " dura cerca de " + durTxt(state.servico.dur) + (state.hora !== null ? " — começando às " + horaTxt(state.hora) + ", termina por volta das " + fimTxt(state.hora, state.servico.dur) + "." : ". Os horários já consideram esse tempo, para terminar até as 18h.")
+    : "Os horários consideram a duração do serviço escolhido.";
+}
+
+/* ---------- Etapa 3: dados ---------- */
+function maskFone(v){
+  var d = v.replace(/\D/g, "").slice(0, 11);
+  if(d.length > 6) return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
+  if(d.length > 2) return "(" + d.slice(0,2) + ") " + d.slice(2);
+  if(d.length > 0) return "(" + d;
+  return "";
+}
+function foneOk(){ return state.fone.replace(/\D/g, "").length === 11; }
+function nomeOk(){ return state.nome.trim().length >= 2; }
+
+$("nome").addEventListener("input", function(e){
+  state.nome = e.target.value;
+  if(nomeOk()){ $("errNome").classList.remove("show"); e.target.classList.remove("err"); }
+  updateBar();
+});
+$("fone").addEventListener("input", function(e){
+  e.target.value = maskFone(e.target.value);
+  state.fone = e.target.value;
+  if(foneOk()){ $("errFone").classList.remove("show"); e.target.classList.remove("err"); }
+  updateBar();
+});
+$("obs").addEventListener("input", function(e){ state.obs = e.target.value; });
+
+/* ---------- Etapa 4: conferir ---------- */
+function renderReview(){
+  if(!state.servico || !state.dia || state.hora === null) return;
+  var rows = [
+    ["Serviço", state.servico.nome, "duração de " + durTxt(state.servico.dur)],
+    ["Dia", cap(diaTxt(state.dia)), ""],
+    ["Horário", horaTxt(state.hora) + " às " + fimTxt(state.hora, state.servico.dur), "chegue com 5 minutinhos de antecedência"],
+    ["Cliente", state.nome.trim(), state.fone]
+  ];
+  if(state.obs.trim()) rows.push(["Observação", state.obs.trim(), ""]);
+  var html = rows.map(function(r){
+    return '<div class="row"><span class="k">' + r[0] + '</span><span class="v">' + escapeHtml(r[1]) +
+      (r[2] ? "<small>" + escapeHtml(r[2]) + "</small>" : "") + "</span></div>";
+  }).join("");
+  html += '<div class="row total"><span class="k">Valor do serviço</span><span class="v">' + money(state.servico.preco) + "</span></div>";
+  $("review").innerHTML = html;
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------- Mensagem / confirmação ---------- */
+function mensagem(){
+  var data = pad2(state.dia.getDate()) + "/" + pad2(state.dia.getMonth() + 1);
+  var msg = "Olá Mayara, agendamento marcado para o dia " + data + " às " + horaTxt(state.hora) +
+    ". Serviço: " + state.servico.nome +
+    ". Cliente: " + state.nome.trim() +
+    ". Meu WhatsApp: " + state.fone;
+  if(state.obs.trim()) msg += ". Observação: " + state.obs.trim();
+  return msg;
+}
+function confirmar(){
+  salvarReservaLocal(); // neste aparelho, o horário passa a aparecer como "Reservado"
+  renderTimes();
+  var msg = mensagem();
+  $("msgBox").textContent = msg;
+  $("successName").textContent = state.nome.trim().split(" ")[0] || "linda";
+  // Se um dia o link virar wa.me/55..., a mensagem vai preenchida automaticamente.
+  var link = CONFIG.whatsappLink;
+  if(link.indexOf("wa.me") !== -1) link += (link.indexOf("?") === -1 ? "?" : "&") + "text=" + encodeURIComponent(msg);
+  $("btnWhats").href = link;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).catch(function(){});
+  }
+  window.open(link, "_blank");
+  goTo(5);
+}
+$("btnCopy").addEventListener("click", function(){
+  var btn = this, msg = $("msgBox").textContent;
+  function done(){ btn.textContent = "Mensagem copiada!"; setTimeout(function(){ btn.textContent = "Copiar mensagem do agendamento"; }, 2200); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(done).catch(function(){ fallbackCopy(msg); done(); });
+  } else { fallbackCopy(msg); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(e){}
+  document.body.removeChild(ta);
+}
+$("btnAgain").addEventListener("click", function(){
+  state.servico = null; state.dia = null; state.hora = null; state.obs = "";
+  $("obs").value = "";
+  renderServicos(); renderDias(); renderTimes();
+  goTo(1);
+});
+document.querySelectorAll("[data-goto]").forEach(function(el){
+  el.addEventListener("click", function(){ goTo(parseInt(el.getAttribute("data-goto"), 10)); });
+});
+
+/* ---------- Barra inferior ---------- */
+function podeAvancar(){
+  if(state.step === 1) return !!state.servico;
+  if(state.step === 2) return !!state.dia && state.hora !== null;
+  if(state.step === 3) return true; // valida ao tocar, para mostrar o erro no campo
+  if(state.step === 4) return true;
+  return false;
+}
+function updateBar(){
+  var bar = $("bottomBar");
+  bar.classList.toggle("hidden", state.step === 5);
+  $("btnBack").hidden = state.step === 1;
+  var next = $("btnNext");
+  next.disabled = !podeAvancar();
+  next.textContent = state.step === 4 ? "Confirmar agendamento" : "Continuar";
+
+  var s1 = "Escolha um serviço", s2 = "para começar seu agendamento";
+  if(state.servico){
+    s1 = state.servico.nome + " · " + money(state.servico.preco);
+    s2 = "duração de " + durTxt(state.servico.dur);
+    if(state.dia && state.hora !== null){
+      s2 = cap(WD_CURTO[state.dia.getDay()]) + " " + state.dia.getDate() + "/" + (state.dia.getMonth()+1) + " às " + horaTxt(state.hora);
+    } else if(state.dia){
+      s2 = cap(diaTxt(state.dia)) + " — escolha o horário";
+    }
+  }
+  if(state.step === 3 && !(nomeOk() && foneOk())) s2 = "preencha nome e WhatsApp";
+  if(state.step === 4) s2 = "toque em confirmar para enviar no WhatsApp";
+  $("sum1").textContent = s1;
+  $("sum2").textContent = s2;
+}
+$("btnBack").addEventListener("click", function(){ if(state.step > 1) goTo(state.step - 1); });
+$("btnNext").addEventListener("click", function(){
+  if(state.step === 3){
+    var ok = true;
+    $("errNome").classList.toggle("show", !nomeOk());
+    $("nome").classList.toggle("err", !nomeOk());
+    $("errFone").classList.toggle("show", !foneOk());
+    $("fone").classList.toggle("err", !foneOk());
+    if(!nomeOk() || !foneOk()) return;
+  }
+  if(state.step === 4){ confirmar(); return; }
+  if(state.step === 3) renderReview();
+  goTo(state.step + 1);
+});
+
+/* ---------- Início ---------- */
+renderServicos();
+renderDias();
+renderTimes();
+goTo(1);
+</script>
+</body>
+</html>
