@@ -134,22 +134,62 @@
   .svc.sel .check svg{opacity:1;transform:scale(1)}
   @media(max-width:400px){.svc .photo{width:94px}}
 
-  /* ---------- Dias (carrossel) e horários ---------- */
-  .days{display:flex;gap:9px;overflow-x:auto;padding:12px 16px;margin:0 -16px;
-    scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .days::-webkit-scrollbar{display:none}
-  .day{flex:none;width:70px;scroll-snap-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:20px;
-    padding:12px 2px 11px;text-align:center;min-height:82px;transition:all .25s;color:var(--ink);box-shadow:var(--shadow-sm);position:relative}
-  .day .wd{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .day .dn{display:block;font-family:"Cormorant Garamond",serif;font-size:1.75rem;font-weight:700;line-height:1.12}
-  .day .mo{display:block;font-size:.72rem;color:var(--muted)}
-  .day.hoje::after{content:"hoje";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
-    background:var(--gold-soft);border:1px solid var(--gold-light);color:#7a5a24;font-size:.6rem;font-weight:600;
-    letter-spacing:.08em;text-transform:uppercase;padding:1px 8px;border-radius:999px}
-  .day.sel{background:linear-gradient(160deg,var(--rose),var(--rose-deep));border-color:var(--rose-deep);color:#fff;
-    box-shadow:0 14px 28px rgba(143,54,82,.32);transform:translateY(-2px)}
-  .day.sel .wd,.day.sel .mo{color:#ffdfe8}
-  .picked-line{font-weight:600;margin:8px 0 10px;font-size:1.02rem}
+  /* ---------- Calendário mensal e horários ---------- */
+  .cal{background:var(--card);border:1.5px solid var(--line);border-radius:26px;
+    padding:18px 16px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .cal::before{content:"";position:absolute;inset:0 0 auto;height:5px;
+    background:linear-gradient(90deg,var(--rose),var(--gold-light),var(--rose))}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 6px}
+  .cal-title{text-align:center;min-width:0}
+  .cal-title .mes{font-family:"Cormorant Garamond",serif;font-size:1.95rem;font-weight:700;line-height:1.05;text-transform:capitalize}
+  .cal-title .mes em{font-style:italic;color:var(--rose-deep);font-weight:600}
+  .cal-title .ano{display:block;font-family:"Jost",sans-serif;font-size:.72rem;font-weight:600;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:1px}
+  .cal-nav{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);
+    background:linear-gradient(150deg,#fff,var(--blush));color:var(--rose-deep);display:grid;place-items:center;
+    box-shadow:var(--shadow-sm);transition:all .22s}
+  .cal-nav:hover:not(:disabled){border-color:#e3b3c0;transform:translateY(-1px)}
+  .cal-nav:active:not(:disabled){transform:scale(.94)}
+  .cal-nav:disabled{opacity:.28;cursor:not-allowed;box-shadow:none}
+  .cal-hint{text-align:center;color:var(--muted);font-size:.82rem;margin:0 0 12px}
+  .cal-hint b{color:var(--rose-deep);font-weight:600}
+  .cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-week{margin-bottom:6px}
+  .cal-week span{text-align:center;font-size:.68rem;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);padding:4px 0}
+  .cal-week span.dom{color:#c9a0ab}
+  .cal-grid{animation:calIn .32s ease}
+  @keyframes calIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.cal-grid{animation:none}}
+  .cal-day{position:relative;aspect-ratio:1/1;min-height:44px;border:1.5px solid transparent;border-radius:15px;
+    background:var(--blush);color:var(--ink);font-family:"Cormorant Garamond",serif;font-size:1.28rem;font-weight:700;
+    display:grid;place-items:center;transition:all .2s;padding:0}
+  .cal-day:hover:not(:disabled){border-color:#e3b3c0;background:#fff}
+  .cal-day.vazio{background:none;border:0;pointer-events:none}
+  .cal-day:disabled{cursor:not-allowed}
+  .cal-day.passado{background:none;color:#b98f9a;text-decoration:line-through;text-decoration-thickness:1.5px;font-weight:600}
+  .cal-day.domingo{background:#f7e7e4;color:#c08a97;text-decoration:line-through;text-decoration-thickness:1.5px}
+  .cal-day.hoje{border-color:var(--gold);background:var(--gold-soft);color:#7a5a24}
+  .cal-day.hoje::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+    width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .cal-day.sel{background:linear-gradient(160deg,var(--rose),var(--rose-deep));border-color:var(--rose-deep);color:#fff;
+    box-shadow:0 10px 22px rgba(143,54,82,.34);transform:scale(1.05);z-index:1}
+  .cal-day.sel.hoje::after{background:#fff}
+  .cal-legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:14px;
+    padding-top:12px;border-top:1px dashed var(--line);color:var(--muted);font-size:.78rem}
+  .cal-legend span{display:inline-flex;align-items:center;gap:6px}
+  .cal-legend i{width:11px;height:11px;border-radius:4px;display:inline-block;flex:none}
+  .cal-legend .lg-hoje{background:var(--gold-soft);border:1.5px solid var(--gold)}
+  .cal-legend .lg-sel{background:linear-gradient(160deg,var(--rose),var(--rose-deep))}
+  .cal-legend .lg-dom{background:#f7e7e4;border:1px solid #e8c3cc}
+  @media(max-width:400px){
+    .cal{padding:16px 10px 12px;border-radius:22px}
+    .cal-week,.cal-grid{gap:3px}
+    .cal-day{font-size:1.12rem;border-radius:12px;min-height:42px}
+    .cal-title .mes{font-size:1.7rem}
+    .cal-nav{width:42px;height:42px}
+  }
+  .picked-line{font-weight:600;margin:20px 0 10px;font-size:1.02rem}
   .picked-line span{color:var(--rose-deep)}
   .times{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   @media(min-width:640px){.times{grid-template-columns:repeat(5,1fr)}}
@@ -301,8 +341,8 @@
   <!-- ETAPA 2 · DIA E HORÁRIO -->
   <section class="panel" id="panel-2">
     <h2>Dia e <em>horário</em></h2>
-    <p class="sub">Atendimento de segunda a sábado, das 9h às 18h. Domingo fechado. Horário <strong>reservado</strong> já está ocupado.</p>
-    <div class="days" id="days"></div>
+    <p class="sub">Escolha o dia no calendário — dá para agendar com <strong>até 6 meses de antecedência</strong>, é só avançar o mês nas setinhas. Atendimento de segunda a sábado, das 9h às 18h. Domingo fechado.</p>
+    <div class="cal" id="calendario"></div>
     <p class="picked-line" id="pickedLine"></p>
     <div class="times" id="times"></div>
     <div class="note">
@@ -411,7 +451,7 @@ var CONFIG = {
   instagram: "https://www.instagram.com/mayaralimanails_",
   abertura: 9,          // hora que abre
   fechamento: 18,       // hora que fecha (o serviço precisa terminar até aqui)
-  diasParaFrente: 14    // quantos dias mostrar no calendário
+  mesesParaFrente: 6    // até quantos meses à frente dá para agendar no calendário
 };
 
 /* ============================================================
@@ -523,7 +563,14 @@ function goTo(n){
     if(i === n){ void p.offsetWidth; p.classList.add("show"); }
   });
   renderSteps(); updateBar();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if(n === 1){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    /* Leva direto para a etapa (ex.: o calendário), sem precisar rolar a capa */
+    var alvo = $("steps");
+    var y = alvo.getBoundingClientRect().top + window.pageYOffset - 10;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
 }
 
 /* ---------- Etapa 1: serviços ---------- */
@@ -553,15 +600,17 @@ function renderServicos(){
   });
 }
 
-/* ---------- Etapa 2: dias e horários ---------- */
-function diasDisponiveis(){
-  var dias = [], hoje = new Date();
-  for(var i = 0; dias.length < CONFIG.diasParaFrente && i < 40; i++){
-    var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i);
-    if(d.getDay() === 0) continue; // domingo fechado
-    dias.push(d);
-  }
-  return dias;
+/* ---------- Etapa 2: calendário mensal e horários ---------- */
+/* Mês exibido no calendário (começa no mês atual).
+   Dá para voltar até o mês atual e avançar até
+   CONFIG.mesesParaFrente meses à frente. */
+var calMes = (function(){ var h = new Date(); return new Date(h.getFullYear(), h.getMonth(), 1); })();
+function calLimites(){
+  var h = new Date();
+  return {
+    min: new Date(h.getFullYear(), h.getMonth(), 1),
+    max: new Date(h.getFullYear(), h.getMonth() + CONFIG.mesesParaFrente, 1)
+  };
 }
 function horaValida(dia, h){
   if(!dia || !state.servico) return false;
@@ -571,29 +620,106 @@ function horaValida(dia, h){
   if(mesmoDia(dia, agora) && h <= agora.getHours()) return false; // horário já passou
   return true;
 }
-function renderDias(){
-  var box = $("days"); box.innerHTML = "";
+function renderCalendario(){
+  var box = $("calendario"); box.innerHTML = "";
   var hoje = new Date();
-  diasDisponiveis().forEach(function(d){
-    var b = document.createElement("button");
-    b.type = "button";
-    var sel = state.dia && mesmoDia(state.dia, d);
-    b.className = "day" + (sel ? " sel" : "") + (mesmoDia(d, hoje) ? " hoje" : "");
-    b.setAttribute("aria-pressed", sel ? "true" : "false");
-    b.setAttribute("aria-label", cap(diaTxt(d)));
-    b.innerHTML = '<span class="wd">' + WD_CURTO[d.getDay()] + '</span><span class="dn">' + d.getDate() + '</span><span class="mo">' + MESES_CURTO[d.getMonth()] + "</span>";
-    b.addEventListener("click", function(){
-      state.dia = d;
-      if(state.hora !== null && !horaValida(d, state.hora)) state.hora = null;
-      renderDias(); renderTimes(); updateBar();
-    });
-    box.appendChild(b);
+  var hojeZerado = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  var lim = calLimites();
+  if(calMes < lim.min) calMes = new Date(lim.min);
+  if(calMes > lim.max) calMes = new Date(lim.max);
+  var ano = calMes.getFullYear(), mes = calMes.getMonth();
+
+  /* Cabeçalho: seta voltar · mês/ano · seta avançar */
+  var head = document.createElement("div"); head.className = "cal-head";
+  var btnPrev = document.createElement("button");
+  btnPrev.type = "button"; btnPrev.className = "cal-nav";
+  btnPrev.disabled = calMes <= lim.min;
+  btnPrev.setAttribute("aria-label", "Mês anterior");
+  btnPrev.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  btnPrev.addEventListener("click", function(){
+    calMes = new Date(ano, mes - 1, 1);
+    renderCalendario();
   });
+  var titulo = document.createElement("div"); titulo.className = "cal-title";
+  titulo.innerHTML = '<span class="mes"><em>' + MESES[mes] + '</em></span><span class="ano">' + ano + "</span>";
+  var btnNext = document.createElement("button");
+  btnNext.type = "button"; btnNext.className = "cal-nav";
+  btnNext.disabled = calMes >= lim.max;
+  btnNext.setAttribute("aria-label", "Próximo mês");
+  btnNext.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  btnNext.addEventListener("click", function(){
+    calMes = new Date(ano, mes + 1, 1);
+    renderCalendario();
+  });
+  head.appendChild(btnPrev); head.appendChild(titulo); head.appendChild(btnNext);
+  box.appendChild(head);
+
+  var hint = document.createElement("p"); hint.className = "cal-hint";
+  hint.innerHTML = "Agende até <b>" + MESES[lim.max.getMonth()] + " de " + lim.max.getFullYear() + "</b> — toque nas setinhas para trocar de mês";
+  box.appendChild(hint);
+
+  /* Dias da semana: segunda a domingo */
+  var week = document.createElement("div"); week.className = "cal-week";
+  ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach(function(w, i){
+    var s = document.createElement("span");
+    if(i === 6) s.className = "dom";
+    s.textContent = w;
+    week.appendChild(s);
+  });
+  box.appendChild(week);
+
+  /* Grade do mês */
+  var grid = document.createElement("div"); grid.className = "cal-grid";
+  grid.setAttribute("role", "group");
+  grid.setAttribute("aria-label", "Calendário de " + MESES[mes] + " de " + ano);
+  var primeiro = new Date(ano, mes, 1);
+  var vazios = (primeiro.getDay() + 6) % 7; // segunda = primeira coluna
+  for(var v = 0; v < vazios; v++){
+    var espaco = document.createElement("span");
+    espaco.className = "cal-day vazio";
+    espaco.setAttribute("aria-hidden", "true");
+    grid.appendChild(espaco);
+  }
+  var ultimoDia = new Date(ano, mes + 1, 0).getDate();
+  for(var dia = 1; dia <= ultimoDia; dia++){
+    (function(d){
+      var passado = d < hojeZerado;
+      var domingo = d.getDay() === 0;
+      var ehHoje = mesmoDia(d, hoje);
+      var sel = state.dia && mesmoDia(state.dia, d);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cal-day" + (passado ? " passado" : "") + (domingo && !passado ? " domingo" : "") +
+        (ehHoje ? " hoje" : "") + (sel ? " sel" : "");
+      b.textContent = d.getDate();
+      b.disabled = passado || domingo;
+      b.setAttribute("aria-pressed", sel ? "true" : "false");
+      b.setAttribute("aria-label", cap(diaTxt(d)) + " de " + d.getFullYear() +
+        (ehHoje ? " (hoje)" : "") + (domingo ? " — fechado" : "") + (passado ? " — já passou" : ""));
+      b.addEventListener("click", function(){
+        state.dia = d;
+        if(state.hora !== null && !horaValida(d, state.hora)) state.hora = null;
+        renderCalendario(); renderTimes(); updateBar();
+        /* Leva a cliente direto para os horários do dia escolhido */
+        var linha = $("pickedLine");
+        if(linha && linha.scrollIntoView) linha.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      grid.appendChild(b);
+    })(new Date(ano, mes, dia));
+  }
+  box.appendChild(grid);
+
+  var legend = document.createElement("div"); legend.className = "cal-legend";
+  legend.innerHTML =
+    '<span><i class="lg-hoje"></i>Hoje</span>' +
+    '<span><i class="lg-sel"></i>Dia escolhido</span>' +
+    '<span><i class="lg-dom"></i>Domingo fechado</span>';
+  box.appendChild(legend);
 }
 function renderTimes(){
   var box = $("times"); box.innerHTML = "";
   if(!state.dia){
-    $("pickedLine").innerHTML = "Escolha um dia para ver os horários";
+    $("pickedLine").innerHTML = "Escolha um dia no calendário para ver os horários";
     $("durNote").textContent = state.servico
       ? state.servico.nome + " dura cerca de " + durTxt(state.servico.dur) + ". Os horários mostrados já consideram esse tempo, para terminar até as 18h."
       : "Os horários mostrados consideram a duração do serviço escolhido.";
@@ -728,7 +854,8 @@ function fallbackCopy(text){
 $("btnAgain").addEventListener("click", function(){
   state.servico = null; state.dia = null; state.hora = null; state.obs = "";
   $("obs").value = "";
-  renderServicos(); renderDias(); renderTimes();
+  var h = new Date(); calMes = new Date(h.getFullYear(), h.getMonth(), 1);
+  renderServicos(); renderCalendario(); renderTimes();
   goTo(1);
 });
 document.querySelectorAll("[data-goto]").forEach(function(el){
@@ -791,7 +918,7 @@ if(MODO_TESTE){
   $("successSub").textContent = "Seu agendamento de teste está montado. Envie a mensagem abaixo no seu WhatsApp para ver como chega.";
 }
 renderServicos();
-renderDias();
+renderCalendario();
 renderTimes();
 goTo(1);
 </script>
