@@ -343,6 +343,111 @@
     .btn-back .back-arrow{display:inline;font-size:1.15rem;line-height:1}
     .hero-status{font-size:.64rem;padding:5px 10px 5px 8px;letter-spacing:.06em}
   }
+
+  /* ---------- Dia / horário bloqueado (painel da Mayara) ---------- */
+  .cal-day.bloqueado{background:var(--rose-soft);color:#b98a97;font-weight:600;
+    text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#c98a9c}
+  .cal-legend .lg-bloq{background:var(--rose-soft);border:1px solid #eccfd6}
+  .time.indisponivel{background:var(--rose-soft);border-color:#eccfd6;color:#b98a97}
+  .time.indisponivel small{letter-spacing:.06em;text-transform:uppercase;font-size:.62rem}
+  .booking-alert{display:none;gap:9px;align-items:flex-start;background:#fdf0ec;border:1px solid #f0c9bd;
+    border-radius:16px;padding:13px 15px;font-size:.92rem;font-weight:700;color:#8c3b2a;margin:0 0 16px}
+  .booking-alert.show{display:flex}
+
+  /* ---------- Painel da Mayara (?painel=1) ---------- */
+  body.painel-mode .wrap,body.painel-mode .bar{display:none}
+  .painel-wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px;
+    padding-bottom:calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .painel-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .painel-head img{width:70px;height:70px;border-radius:50%;object-fit:cover;object-position:center 28%;
+    border:3px solid #fff;box-shadow:0 0 0 2px var(--gold-light),0 12px 24px rgba(126,42,70,.25);flex:none}
+  .painel-head h1{font-family:"Cormorant Garamond",serif;font-size:2.15rem;font-weight:600;line-height:1.02;margin:0}
+  .painel-head h1 em{font-style:italic;color:var(--rose)}
+  .painel-head p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+  .painel-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    padding:24px 22px;box-shadow:var(--shadow)}
+  .painel-card h2{margin-top:0;font-size:1.9rem}
+  input[type=email],input[type=password]{width:100%;background:#fffdfc;border:1.5px solid var(--line);
+    border-radius:16px;padding:15px 16px;font-size:1.05rem;color:var(--ink);min-height:56px;outline:none;
+    transition:border-color .2s,box-shadow .2s}
+  input[type=email]:focus,input[type=password]:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(168,62,95,.13)}
+  .btn-primario{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    background:linear-gradient(120deg,var(--rose),var(--rose-deep));color:#fff;border:0;font-weight:800;
+    font-size:1.05rem;border-radius:16px;padding:15px 22px;min-height:58px;
+    box-shadow:0 14px 26px -8px rgba(126,42,70,.5);transition:opacity .2s,transform .2s}
+  .btn-primario:hover:not(:disabled){transform:translateY(-1px)}
+  .btn-primario:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+  .painel-msg{display:none;border-radius:16px;padding:13px 15px;font-size:.92rem;font-weight:700;margin:0 0 16px}
+  .painel-msg.show{display:block}
+  .painel-msg.ok{background:#eaf6ec;border:1px solid #cfe6d2;color:#1d6b3a}
+  .painel-msg.erro{background:#fdf0ec;border:1px solid #f0c9bd;color:#8c3b2a}
+  .painel-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .painel-topo .ola{font-weight:800;font-size:1.05rem}
+  .painel-topo .ola small{display:block;font-weight:600;color:var(--muted);font-size:.84rem}
+  .btn-sair{background:var(--surface);border:1.5px solid var(--line);color:var(--rose-deep);font-weight:800;
+    border-radius:14px;padding:11px 18px;min-height:48px;box-shadow:var(--shadow-sm)}
+  .painel-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--blush);
+    border:1px solid var(--line);border-radius:18px;padding:6px;margin-bottom:18px}
+  .painel-tab{border:0;background:transparent;color:#75505c;font-weight:800;font-size:.98rem;
+    border-radius:13px;padding:13px 8px;min-height:52px;transition:all .2s}
+  .painel-tab.ativo{background:var(--surface);color:var(--rose-deep);box-shadow:var(--shadow-sm)}
+  .agenda-dia{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:700;margin:22px 2px 10px;line-height:1.1}
+  .agenda-dia:first-child{margin-top:2px}
+  .agenda-dia span{color:var(--rose-deep)}
+  .ag-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:17px 18px 14px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+  .ag-top{display:flex;gap:14px;align-items:flex-start}
+  .ag-hora{flex:none;text-align:center;background:linear-gradient(160deg,var(--rose-soft),var(--gold-soft));
+    border:1px solid var(--line);border-radius:16px;padding:9px 10px;min-width:76px}
+  .ag-hora b{display:block;font-size:1.12rem;font-variant-numeric:tabular-nums;line-height:1.15}
+  .ag-hora small{font-size:.74rem;font-weight:700;color:var(--muted)}
+  .ag-info{flex:1;min-width:0}
+  .ag-info h3{margin:1px 0 3px;font-size:1.05rem;font-weight:800;line-height:1.25}
+  .ag-info p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+  .ag-info p b{color:var(--ink)}
+  .ag-valor{font-weight:800;color:var(--rose-deep);white-space:nowrap}
+  .ag-acoes{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .ag-wa{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(140deg,#22b45e,#178a45);
+    color:#fff;text-decoration:none;font-weight:800;font-size:.92rem;border-radius:13px;padding:11px 16px;min-height:48px}
+  .btn-cancelar{background:var(--surface);border:1.5px solid #eccfd6;color:#a03a4e;font-weight:800;
+    font-size:.92rem;border-radius:13px;padding:11px 16px;min-height:48px}
+  .btn-cancelar:disabled{opacity:.45;cursor:not-allowed}
+  .ag-confirma{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:14px;
+    background:#fdf0ec;border:1px solid #f0c9bd;border-radius:14px;padding:12px 14px;font-size:.92rem;font-weight:700;color:#8c3b2a}
+  .ag-confirma .sim{background:#b03a2e;color:#fff;border:0;font-weight:800;border-radius:11px;padding:10px 16px;min-height:44px}
+  .ag-confirma .nao{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-weight:800;border-radius:11px;padding:10px 16px;min-height:44px}
+  .painel-vazio{text-align:center;color:var(--muted);padding:34px 16px;background:var(--surface);
+    border:1px dashed var(--line);border-radius:24px;font-size:.97rem}
+  .painel-vazio .ic{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;
+    background:linear-gradient(150deg,var(--rose-soft),var(--gold-soft));display:grid;place-items:center;color:var(--rose-deep)}
+  .bloq-ajuda{color:var(--muted);margin:0 2px 16px;font-size:.95rem}
+  .bloq-ajuda strong{color:var(--rose-deep)}
+  .cal-day.tem-bloqueio::after{content:"";position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
+    width:5px;height:5px;border-radius:50%;background:var(--rose)}
+  .cal-day.sel.tem-bloqueio::after{background:rgba(255,255,255,.9)}
+  .bloq-dia{margin-top:16px}
+  .bloq-dia h3{margin:0 0 4px;font-size:1.12rem;font-weight:800}
+  .bloq-dia h3 span{color:var(--rose-deep)}
+  .bloq-dia .dica{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+  .btn-dia-inteiro{width:100%;border-radius:16px;padding:15px;font-weight:800;font-size:1rem;min-height:56px;
+    border:1.5px solid #eccfd6;background:var(--rose-soft);color:var(--rose-deep);transition:all .2s}
+  .btn-dia-inteiro.liberar{background:linear-gradient(120deg,var(--rose),var(--rose-deep));border-color:var(--rose-deep);color:#fff}
+  .btn-dia-inteiro:disabled{opacity:.45;cursor:not-allowed}
+  .bloq-horas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+  .bloq-hora{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 4px 8px;
+    min-height:58px;transition:all .2s;color:var(--ink);box-shadow:var(--shadow-sm);line-height:1.2}
+  .bloq-hora .t-h{display:block;font-weight:800;font-size:1.02rem;font-variant-numeric:tabular-nums}
+  .bloq-hora small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-top:2px;color:#22a55b}
+  .bloq-hora.folga{background:var(--rose-soft);border-color:#e3b3c1;color:var(--rose-deep)}
+  .bloq-hora.folga small{color:#a03a4e}
+  .bloq-hora.agendado{background:var(--blush);color:var(--faint);cursor:not-allowed;box-shadow:none}
+  .bloq-hora.agendado small{color:var(--faint)}
+  .bloq-hora.passado{opacity:.42;cursor:not-allowed;box-shadow:none}
+  .bloq-hora.passado small{color:var(--muted)}
+  .bloq-hora:disabled{cursor:not-allowed}
+  .btn-resto{width:100%;margin-top:14px;background:var(--surface);border:1.5px solid var(--gold-light);
+    color:#7a5a24;font-weight:800;border-radius:16px;padding:14px;min-height:54px;box-shadow:var(--shadow-sm)}
+  .btn-resto:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -396,6 +501,7 @@
   <section class="panel" id="panel-2">
     <h2>Dia e <em>horário</em></h2>
     <p class="sub">Segunda a sábado, das 9h às 18h. Dá para agendar com <strong>até 6 meses de antecedência</strong> — avance o mês nas setinhas ou nos atalhos.</p>
+    <div class="booking-alert" id="bookingAlert" role="alert"></div>
     <div class="booking-grid">
       <div class="cal" id="calendario"></div>
       <div class="times-panel">
@@ -498,6 +604,53 @@
   </footer>
 </div>
 
+<!-- PAINEL DA MAYARA (?painel=1) -->
+<section class="painel-wrap" id="painel" hidden aria-label="Painel da Mayara">
+  <header class="painel-head">
+    <img src="data:image/jpeg;base64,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" alt="Foto de Mayara Lima">
+    <div>
+      <h1>Painel da <em>Mayara</em></h1>
+      <p>Veja seus agendamentos e bloqueie dias e horários de folga, doença ou imprevisto.</p>
+    </div>
+  </header>
+
+  <p class="painel-msg" id="painelMsg" role="status"></p>
+
+  <div class="painel-card" id="painelLogin">
+    <h2>Entrar no <em>painel</em></h2>
+    <p class="sub">Use o e-mail e a senha do painel. Você continua conectada neste aparelho.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">E-mail</label>
+        <input type="email" id="loginEmail" placeholder="seu@email.com" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginSenha">Senha</label>
+        <input type="password" id="loginSenha" placeholder="Sua senha" autocomplete="current-password" required>
+      </div>
+      <div class="err-msg" id="loginErro" role="alert"></div>
+      <button class="btn-primario" type="submit" id="btnEntrar" style="margin-top:6px">Entrar</button>
+    </form>
+  </div>
+
+  <div id="painelApp" hidden>
+    <div class="painel-topo">
+      <div class="ola">Olá, Mayara! 💅<small id="painelEmail"></small></div>
+      <button class="btn-sair" type="button" id="btnSair">Sair</button>
+    </div>
+    <div class="painel-tabs" role="tablist" aria-label="Áreas do painel">
+      <button class="painel-tab ativo" type="button" id="tabAgendamentos" role="tab" aria-selected="true">Agendamentos</button>
+      <button class="painel-tab" type="button" id="tabBloqueios" role="tab" aria-selected="false">Bloquear horários</button>
+    </div>
+    <div id="painelAgendamentos"></div>
+    <div id="painelBloqueios" hidden>
+      <p class="bloq-ajuda">Toque em um dia e depois <strong>bloqueie o dia inteiro</strong> ou só os horários que precisar. O bloqueio vale na hora para todas as clientes no aplicativo.</p>
+      <div class="cal" id="painelCalendario"></div>
+      <div class="bloq-dia" id="painelDiaDetalhe"></div>
+    </div>
+  </div>
+</section>
+
 <div class="bar" id="bottomBar">
   <div class="bar-in">
     <div class="summary">
@@ -512,15 +665,49 @@
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 /* ============================================================
    CONFIGURAÇÃO — troque aqui quando a Mayara passar os dados reais
    whatsappLink: link do WhatsApp dela (hoje é o link da bio do Instagram).
    Quando tiver o número, pode trocar por https://wa.me/5511999999999
    ============================================================ */
-var MODO_TESTE = new URLSearchParams(window.location.search).get("teste") === "1";
+var PARAMS = new URLSearchParams(window.location.search);
+var MODO_TESTE = PARAMS.get("teste") === "1";
 /* Modo teste (?teste=1): o número de destino é digitado na tela,
-   para nenhum número pessoal ficar gravado no código da página. */
+   para nenhum número pessoal ficar gravado no código da página.
+   No modo teste nada é gravado no banco, para não bloquear horário de verdade. */
+var MODO_PAINEL = PARAMS.get("painel") === "1";
+
+/* ============================================================
+   FIREBASE (projeto mayara-lima-nails — plano gratuito Spark)
+   Configuração pública do app Web; a segurança fica nas regras
+   do Firestore:
+   - "bloqueios": leitura pública (ocupações sem dados pessoais
+     e folgas da Mayara); escrita só autenticado.
+   - "agendamentos": criação pública; leitura/edição/exclusão
+     só autenticado (dados pessoais das clientes).
+   Se o Firebase estiver indisponível, o aplicativo da cliente
+   continua funcionando como antes, sem travar.
+   ============================================================ */
+var firebaseConfig = {
+  apiKey: "AIzaSyDvLvtYBtffufsO38BPC8-oIKqcsVUDqQw",
+  authDomain: "mayara-lima-nails.firebaseapp.com",
+  projectId: "mayara-lima-nails",
+  storageBucket: "mayara-lima-nails.firebasestorage.app",
+  messagingSenderId: "334123478883",
+  appId: "1:334123478883:web:9846428ed3022494086d56"
+};
+var fbDb = null, fbAuth = null;
+try {
+  if(window.firebase && firebase.initializeApp){
+    firebase.initializeApp(firebaseConfig);
+    fbDb = firebase.firestore();
+    fbAuth = firebase.auth();
+  }
+} catch(e){ fbDb = null; fbAuth = null; }
 
 var CONFIG = {
   whatsappLink: "https://wa.link/y793jn",
@@ -600,8 +787,33 @@ function salvarReservaLocal(){
   lista.push({ data:dataChave(state.dia), hora:state.hora, dur:state.servico.dur });
   try { localStorage.setItem(RESERVAS_KEY, JSON.stringify(lista)); } catch(e){}
 }
+/* Bloqueios vindos do Firestore (coleção "bloqueios", leitura pública):
+   { tipo:"folga"|"agendamento", data:"AAAA-MM-DD", inicio, fim, diaInteiro }
+   inicio/fim em minutos desde a meia-noite. Sem dados pessoais. */
+var bloqueiosRemotos = [];
+var bloqueiosOuvindo = false;
+
+function bloqueioDoHorario(dia, h, durMin){
+  if(!dia) return null;
+  var chave = dataChave(dia);
+  var inicio = h * 60, fim = inicio + (durMin || (state.servico ? state.servico.dur : 60));
+  for(var i = 0; i < bloqueiosRemotos.length; i++){
+    var b = bloqueiosRemotos[i];
+    if(b.data !== chave) continue;
+    if(b.diaInteiro) return b;
+    if(typeof b.inicio === "number" && typeof b.fim === "number" &&
+       inicio < b.fim && b.inicio < fim) return b;
+  }
+  return null;
+}
+function diaInteiroBloqueado(dia){
+  if(!dia) return false;
+  var chave = dataChave(dia);
+  return bloqueiosRemotos.some(function(b){ return b.data === chave && b.diaInteiro; });
+}
 function horarioReservado(dia, h){
   if(!dia) return false;
+  if(bloqueioDoHorario(dia, h)) return true;
   var chave = dataChave(dia);
   var inicio = h * 60, fim = inicio + (state.servico ? state.servico.dur : 60);
   return HORARIOS_OCUPADOS.concat(reservasLocais()).some(function(r){
@@ -609,6 +821,42 @@ function horarioReservado(dia, h){
     var rInicio = r.hora * 60, rFim = rInicio + (r.dur || 60);
     return inicio < rFim && rInicio < fim;
   });
+}
+/* Se a Mayara bloquear (ou outra cliente reservar) o dia/horário que
+   estava escolhido, limpa a escolha para a cliente pegar outro. */
+function reconciliarSelecao(){
+  if(state.dia && diaInteiroBloqueado(state.dia)){ state.dia = null; state.hora = null; }
+  else if(state.dia && state.hora !== null && bloqueioDoHorario(state.dia, state.hora)) state.hora = null;
+}
+function aplicarBloqueios(docs){
+  bloqueiosRemotos = docs.map(function(doc){
+    var d = doc.data() || {};
+    d.id = doc.id;
+    return d;
+  }).filter(function(b){ return typeof b.data === "string"; });
+  reconciliarSelecao();
+  if(!MODO_PAINEL){ renderCalendario(); renderTimes(); updateBar(); }
+  if(painel.usuario){ renderPainelBloqueios(); }
+}
+/* Escuta os bloqueios em tempo real: bloqueio feito no painel aparece
+   na hora no calendário da cliente. Se falhar, segue sem travar. */
+function ouvirBloqueios(){
+  if(!fbDb || bloqueiosOuvindo) return;
+  bloqueiosOuvindo = true;
+  try {
+    fbDb.collection("bloqueios")
+      .where("data", ">=", dataChave(new Date()))
+      .onSnapshot(function(snap){ aplicarBloqueios(snap.docs); },
+        function(){ bloqueiosOuvindo = false; });
+  } catch(e){ bloqueiosOuvindo = false; }
+}
+function recarregarBloqueios(){
+  if(!fbDb) return Promise.resolve(false);
+  return fbDb.collection("bloqueios")
+    .where("data", ">=", dataChave(new Date()))
+    .get()
+    .then(function(snap){ aplicarBloqueios(snap.docs); return true; })
+    .catch(function(){ return false; });
 }
 
 /* ---------- Etapas ---------- */
@@ -636,6 +884,7 @@ function goTo(n){
     if(i === n){ void p.offsetWidth; p.classList.add("show"); }
   });
   renderSteps(); updateBar();
+  if(n === 2 && !bloqueiosOuvindo){ ouvirBloqueios(); recarregarBloqueios(); }
   if(n === 1){
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else {
@@ -772,18 +1021,21 @@ function renderCalendario(){
     (function(d){
       var passado = d < hojeZerado;
       var domingo = d.getDay() === 0;
+      var bloqueado = !passado && diaInteiroBloqueado(d);
       var ehHoje = mesmoDia(d, hoje);
       var sel = state.dia && mesmoDia(state.dia, d);
-      var disponivel = !passado && !domingo;
+      var disponivel = !passado && !domingo && !bloqueado;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "cal-day" + (disponivel ? " disponivel" : "") + (passado ? " passado" : "") +
-        (domingo && !passado ? " domingo" : "") + (ehHoje ? " hoje" : "") + (sel ? " sel" : "");
+        (domingo && !passado ? " domingo" : "") + (bloqueado ? " bloqueado" : "") +
+        (ehHoje && !bloqueado ? " hoje" : "") + (sel ? " sel" : "");
       b.textContent = d.getDate();
-      b.disabled = passado || domingo;
+      b.disabled = passado || domingo || bloqueado;
       b.setAttribute("aria-pressed", sel ? "true" : "false");
       b.setAttribute("aria-label", cap(diaTxt(d)) + " de " + d.getFullYear() +
-        (ehHoje ? " (hoje)" : "") + (domingo ? " — fechado" : "") + (passado ? " — já passou" : ""));
+        (ehHoje ? " (hoje)" : "") + (bloqueado ? " — indisponível" : "") +
+        (domingo && !bloqueado ? " — fechado" : "") + (passado ? " — já passou" : ""));
       b.addEventListener("click", function(){
         state.dia = d;
         if(state.hora !== null && !horaValida(d, state.hora)) state.hora = null;
@@ -803,6 +1055,7 @@ function renderCalendario(){
     '<span><i class="lg-disp"></i>Disponível</span>' +
     '<span><i class="lg-hoje"></i>Hoje</span>' +
     '<span><i class="lg-sel"></i>Escolhido</span>' +
+    '<span><i class="lg-bloq"></i>Indisponível</span>' +
     '<span><i class="lg-dom"></i>Domingo fechado</span>';
   box.appendChild(legend);
 }
@@ -829,19 +1082,28 @@ function renderTimes(){
       if(state.servico && h * 60 + state.servico.dur > CONFIG.fechamento * 60) continue;
       var valido = horaValida(state.dia, h);
       var reservado = horarioReservado(state.dia, h);
+      var bloq = bloqueioDoHorario(state.dia, h);
+      var indisponivel = !!(bloq && bloq.tipo === "folga");
       var passou = mesmoDia(state.dia, agora) && h <= agora.getHours();
       if(valido) livres++;
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "time" + (state.hora === h ? " sel" : "") + (reservado ? " reservado" : "") + (passou && !reservado ? " passado" : "");
-      var sub = reservado ? "Reservado" : (passou ? "Já passou" :
-        (state.servico ? "até " + fimTxt(h, state.servico.dur) : ""));
+      b.className = "time" + (state.hora === h ? " sel" : "") +
+        (indisponivel ? " indisponivel" : (reservado ? " reservado" : "")) +
+        (passou && !reservado ? " passado" : "");
+      var sub = indisponivel ? "Indisponível" : (reservado ? "Reservado" : (passou ? "Já passou" :
+        (state.servico ? "até " + fimTxt(h, state.servico.dur) : "")));
       b.innerHTML = '<span class="t-h">' + horaTxt(h) + "</span>" + (sub ? "<small>" + sub + "</small>" : "");
-      b.setAttribute("aria-label", horaTxt(h) + (reservado ? ", horário reservado" : (passou ? ", já passou" : ", disponível")));
+      b.setAttribute("aria-label", horaTxt(h) + (indisponivel ? ", horário indisponível" :
+        (reservado ? ", horário reservado" : (passou ? ", já passou" : ", disponível"))));
       b.disabled = !valido;
       b.setAttribute("aria-pressed", state.hora === h ? "true" : "false");
       (function(hora){
-        b.addEventListener("click", function(){ state.hora = hora; renderTimes(); updateBar(); });
+        b.addEventListener("click", function(){
+          state.hora = hora;
+          $("bookingAlert").classList.remove("show");
+          renderTimes(); updateBar();
+        });
       })(h);
       botoes.push(b);
     }
@@ -946,7 +1208,9 @@ function previaHtml(msg){
   /* Mostra o negrito do WhatsApp (*texto*) já formatado na prévia */
   return escapeHtml(msg).replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>");
 }
-function confirmar(){
+var confirmando = false;
+function finalizarConfirmacao(janelaWhats){
+  confirmando = false;
   if(!MODO_TESTE) salvarReservaLocal();
   renderTimes();
   var msg = (MODO_TESTE ? "🧪 *TESTE — agendamento de teste*\n\n" : "") + mensagem();
@@ -960,8 +1224,88 @@ function confirmar(){
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(msg).catch(function(){});
   }
-  window.open(link, "_blank");
+  if(janelaWhats && !janelaWhats.closed){ janelaWhats.location.assign(link); }
+  else window.open(link, "_blank");
   goTo(5);
+}
+function horarioAcabouDeFechar(janelaWhats){
+  confirmando = false;
+  if(janelaWhats && !janelaWhats.closed) janelaWhats.close();
+  state.hora = null;
+  renderCalendario(); renderTimes();
+  var alerta = $("bookingAlert");
+  alerta.textContent = "Esse horário acabou de ficar indisponível. Escolha outro horário para continuar.";
+  alerta.classList.add("show");
+  goTo(2);
+  updateBar();
+}
+/* Confirma: grava o agendamento completo em "agendamentos" (só a Mayara
+   lê, logada) e a ocupação sem dados pessoais em "bloqueios" (leitura
+   pública, para o horário aparecer reservado para todas).
+   Modo teste não grava nada. Se o Firebase estiver indisponível, o
+   agendamento segue pelo WhatsApp como antes, sem travar. */
+function confirmar(){
+  if(confirmando) return;
+  confirmando = true;
+  var btn = $("btnNext");
+  btn.disabled = true;
+  btn.textContent = "Reservando…";
+  if(MODO_TESTE || !fbDb){ finalizarConfirmacao(null); return; }
+
+  /* Abre a aba do WhatsApp já no toque, para o celular não bloquear
+     a abertura depois da gravação no banco. */
+  var janelaWhats = null;
+  try { janelaWhats = window.open("", "_blank"); } catch(e){ janelaWhats = null; }
+
+  var chave = dataChave(state.dia);
+  var inicioMin = state.hora * 60;
+  var fimMin = inicioMin + state.servico.dur;
+  var agoraTs = (window.firebase && firebase.firestore && firebase.firestore.FieldValue)
+    ? firebase.firestore.FieldValue.serverTimestamp() : new Date();
+
+  /* Confere de novo no banco se o horário continua livre. */
+  fbDb.collection("bloqueios").where("data", "==", chave).get()
+    .then(function(snap){
+      var ocupado = snap.docs.some(function(doc){
+        var b = doc.data() || {};
+        if(b.diaInteiro) return true;
+        return typeof b.inicio === "number" && typeof b.fim === "number" &&
+          inicioMin < b.fim && b.inicio < fimMin;
+      });
+      if(ocupado){ horarioAcabouDeFechar(janelaWhats); return null; }
+      var ref = fbDb.collection("agendamentos").doc();
+      return ref.set({
+        nome: state.nome.trim(),
+        whatsapp: state.fone,
+        servicoId: state.servico.id,
+        servicoNome: state.servico.nome,
+        preco: state.servico.preco,
+        duracaoMin: state.servico.dur,
+        data: chave,
+        inicio: inicioMin,
+        fim: fimMin,
+        obs: state.obs.trim(),
+        origem: "aplicativo",
+        criadoEm: agoraTs
+      }).then(function(){
+        /* Ocupação pública, sem nome/telefone da cliente.
+           Se a regra atual recusar a escrita sem login, o painel da
+           Mayara cria esta ocupação ao ser aberto (sincronização). */
+        return fbDb.collection("bloqueios").doc(ref.id).set({
+          tipo: "agendamento",
+          data: chave,
+          inicio: inicioMin,
+          fim: fimMin
+        }).catch(function(){ return null; });
+      });
+    })
+    .then(function(){
+      if(confirmando) finalizarConfirmacao(janelaWhats);
+    })
+    .catch(function(){
+      /* Firebase indisponível: segue pelo WhatsApp, como antes. */
+      if(confirmando) finalizarConfirmacao(janelaWhats);
+    });
 }
 $("btnCopy").addEventListener("click", function(){
   var btn = this, msg = ultimaMensagem || $("msgBox").textContent;
@@ -1038,6 +1382,473 @@ $("btnNext").addEventListener("click", function(){
   goTo(state.step + 1);
 });
 
+/* ============================================================
+   PAINEL DA MAYARA (?painel=1)
+   Login com e-mail/senha (Firebase Auth). Logada, ela vê os
+   agendamentos, cancela e bloqueia/libera dias e horários.
+   ============================================================ */
+var painel = {
+  usuario: null,
+  aba: "agendamentos",
+  agendamentos: [],
+  agendamentosCarregados: false,
+  pararAgendamentos: null,
+  mes: (function(){ var h = new Date(); return new Date(h.getFullYear(), h.getMonth(), 1); })(),
+  diaSel: (function(){ var h = new Date(); return new Date(h.getFullYear(), h.getMonth(), h.getDate()); })(),
+  confirmarCancelarId: null,
+  cancelandoId: null,
+  salvando: false,
+  sincronizando: {}
+};
+function minTxt(min){
+  var h = Math.floor(min / 60), m = min % 60;
+  return pad2(h) + ":" + pad2(m);
+}
+function dataDeChave(chave){
+  var p = String(chave).split("-");
+  return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+}
+var painelMsgTimer = null;
+function painelMensagem(texto, tipo){
+  var el = $("painelMsg");
+  el.textContent = texto;
+  el.className = "painel-msg show " + (tipo === "erro" ? "erro" : "ok");
+  if(painelMsgTimer) clearTimeout(painelMsgTimer);
+  painelMsgTimer = setTimeout(function(){ el.className = "painel-msg"; }, 4500);
+}
+function erroAuthTexto(erro){
+  var codigo = erro && erro.code ? erro.code : "";
+  if(codigo === "auth/invalid-credential" || codigo === "auth/wrong-password" ||
+     codigo === "auth/user-not-found" || codigo === "auth/invalid-email")
+    return "E-mail ou senha incorretos. Confira e tente de novo.";
+  if(codigo === "auth/too-many-requests")
+    return "Muitas tentativas seguidas. Aguarde um pouquinho e tente de novo.";
+  if(codigo === "auth/network-request-failed")
+    return "Sem conexão com a internet. Confira a conexão e tente de novo.";
+  return "Não foi possível entrar agora. Tente de novo em instantes.";
+}
+
+function mostrarAbaPainel(aba){
+  painel.aba = aba;
+  $("tabAgendamentos").classList.toggle("ativo", aba === "agendamentos");
+  $("tabAgendamentos").setAttribute("aria-selected", aba === "agendamentos" ? "true" : "false");
+  $("tabBloqueios").classList.toggle("ativo", aba === "bloqueios");
+  $("tabBloqueios").setAttribute("aria-selected", aba === "bloqueios" ? "true" : "false");
+  $("painelAgendamentos").hidden = aba !== "agendamentos";
+  $("painelBloqueios").hidden = aba !== "bloqueios";
+  if(aba === "bloqueios") renderPainelBloqueios();
+}
+
+/* Cria no "bloqueios" a ocupação de agendamentos que ainda não têm
+   (ex.: quando a gravação pela cliente foi recusada sem login).
+   Roda logada no painel, então a escrita é permitida. */
+function sincronizarOcupacoes(){
+  if(!fbDb || !painel.usuario) return;
+  painel.agendamentos.forEach(function(ag){
+    var existe = bloqueiosRemotos.some(function(b){
+      return b.id === ag.id || b.agendamentoId === ag.id;
+    });
+    if(existe || painel.sincronizando[ag.id]) return;
+    painel.sincronizando[ag.id] = true;
+    fbDb.collection("bloqueios").doc(ag.id).set({
+      tipo: "agendamento",
+      data: ag.data,
+      inicio: ag.inicio,
+      fim: ag.fim
+    }).catch(function(){}).then(function(){ delete painel.sincronizando[ag.id]; });
+  });
+}
+function ouvirAgendamentos(){
+  if(!fbDb || painel.pararAgendamentos) return;
+  try {
+    painel.pararAgendamentos = fbDb.collection("agendamentos")
+      .where("data", ">=", dataChave(new Date()))
+      .onSnapshot(function(snap){
+        painel.agendamentos = snap.docs.map(function(doc){
+          var d = doc.data() || {}; d.id = doc.id; return d;
+        }).filter(function(ag){
+          return typeof ag.data === "string" && typeof ag.inicio === "number";
+        }).sort(function(a, b){
+          if(a.data !== b.data) return a.data < b.data ? -1 : 1;
+          return a.inicio - b.inicio;
+        });
+        painel.agendamentosCarregados = true;
+        sincronizarOcupacoes();
+        renderPainelAgendamentos();
+        if(painel.aba === "bloqueios") renderPainelBloqueios();
+      }, function(){
+        painelMensagem("Não foi possível carregar os agendamentos agora. Confira a conexão.", "erro");
+      });
+  } catch(e){
+    painelMensagem("Não foi possível carregar os agendamentos agora.", "erro");
+  }
+}
+
+function renderPainelAgendamentos(){
+  var box = $("painelAgendamentos");
+  if(!painel.agendamentosCarregados){
+    box.innerHTML = '<div class="painel-vazio">Carregando agendamentos…</div>';
+    return;
+  }
+  if(!painel.agendamentos.length){
+    box.innerHTML = '<div class="painel-vazio"><span class="ic">' +
+      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>' +
+      "Nenhum agendamento marcado por enquanto.<br>Quando uma cliente marcar pelo aplicativo, aparece aqui.</div>";
+    return;
+  }
+  var hojeChave = dataChave(new Date());
+  var html = "", diaAtual = "";
+  painel.agendamentos.forEach(function(ag){
+    if(ag.data !== diaAtual){
+      diaAtual = ag.data;
+      var rotulo = cap(diaTxt(dataDeChave(ag.data)));
+      if(ag.data === hojeChave) rotulo = "Hoje · " + rotulo;
+      html += '<h3 class="agenda-dia"><span>' + rotulo + "</span></h3>";
+    }
+    var foneDigitos = String(ag.whatsapp || "").replace(/\D/g, "");
+    html += '<article class="ag-card"><div class="ag-top">' +
+      '<div class="ag-hora"><b>' + minTxt(ag.inicio) + "</b><small>às " + minTxt(ag.fim || ag.inicio) + "</small></div>" +
+      '<div class="ag-info"><h3>' + escapeHtml(ag.servicoNome || "Serviço") + "</h3>" +
+      "<p><b>" + escapeHtml(ag.nome || "Cliente") + "</b>" +
+      (ag.whatsapp ? " · " + escapeHtml(ag.whatsapp) : "") + "</p>" +
+      (ag.obs ? "<p>Obs.: " + escapeHtml(ag.obs) + "</p>" : "") +
+      "</div>" +
+      '<div class="ag-valor">' + money(typeof ag.preco === "number" ? ag.preco : 0) + "</div>" +
+      "</div>";
+    if(painel.confirmarCancelarId === ag.id){
+      html += '<div class="ag-confirma"><span>Cancelar este agendamento e liberar o horário?</span>' +
+        '<button type="button" class="sim" data-cancelar-sim="' + escapeHtml(ag.id) + '"' +
+        (painel.cancelandoId === ag.id ? " disabled" : "") + ">" +
+        (painel.cancelandoId === ag.id ? "Cancelando…" : "Sim, cancelar") + "</button>" +
+        '<button type="button" class="nao" data-cancelar-nao="1">Não</button></div>';
+    } else {
+      html += '<div class="ag-acoes">' +
+        (foneDigitos ? '<a class="ag-wa" target="_blank" rel="noopener" href="https://wa.me/55' + foneDigitos + '">' +
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>' +
+          "Chamar no WhatsApp</a>" : "") +
+        '<button type="button" class="btn-cancelar" data-cancelar="' + escapeHtml(ag.id) + '">Cancelar agendamento</button>' +
+        "</div>";
+    }
+    html += "</article>";
+  });
+  box.innerHTML = html;
+  box.querySelectorAll("[data-cancelar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      painel.confirmarCancelarId = b.getAttribute("data-cancelar");
+      renderPainelAgendamentos();
+    });
+  });
+  box.querySelectorAll("[data-cancelar-nao]").forEach(function(b){
+    b.addEventListener("click", function(){
+      painel.confirmarCancelarId = null;
+      renderPainelAgendamentos();
+    });
+  });
+  box.querySelectorAll("[data-cancelar-sim]").forEach(function(b){
+    b.addEventListener("click", function(){
+      cancelarAgendamento(b.getAttribute("data-cancelar-sim"));
+    });
+  });
+}
+function cancelarAgendamento(id){
+  if(!fbDb || painel.cancelandoId) return;
+  painel.cancelandoId = id;
+  renderPainelAgendamentos();
+  /* Apaga o agendamento e a ocupação correspondente, liberando o horário. */
+  fbDb.collection("bloqueios").where("agendamentoId", "==", id).get()
+    .then(function(snap){
+      var lote = fbDb.batch();
+      snap.docs.forEach(function(doc){ lote.delete(doc.ref); });
+      lote.delete(fbDb.collection("bloqueios").doc(id));
+      lote.delete(fbDb.collection("agendamentos").doc(id));
+      return lote.commit();
+    })
+    .then(function(){
+      painel.cancelandoId = null;
+      painel.confirmarCancelarId = null;
+      painelMensagem("Agendamento cancelado e horário liberado.", "ok");
+      renderPainelAgendamentos();
+    })
+    .catch(function(){
+      painel.cancelandoId = null;
+      painelMensagem("Não foi possível cancelar agora. Confira a conexão e tente de novo.", "erro");
+      renderPainelAgendamentos();
+    });
+}
+
+/* ---------- Painel: bloquear dias e horários ---------- */
+function bloqueiosFolgaDoDia(chave){
+  return bloqueiosRemotos.filter(function(b){ return b.data === chave && b.tipo === "folga"; });
+}
+function agendamentoNoHorario(chave, inicioMin, fimMin){
+  return painel.agendamentos.some(function(ag){
+    return ag.data === chave && inicioMin < (ag.fim || ag.inicio) && ag.inicio < fimMin;
+  }) || bloqueiosRemotos.some(function(b){
+    return b.data === chave && b.tipo === "agendamento" && !b.diaInteiro &&
+      typeof b.inicio === "number" && inicioMin < b.fim && b.inicio < fimMin;
+  });
+}
+function painelSalvar(promessa, msgOk){
+  if(painel.salvando) return;
+  painel.salvando = true;
+  renderPainelBloqueios();
+  promessa.then(function(){
+    painel.salvando = false;
+    if(msgOk) painelMensagem(msgOk, "ok");
+    renderPainelBloqueios();
+  }).catch(function(){
+    painel.salvando = false;
+    painelMensagem("Não foi possível salvar agora. Confira a conexão e tente de novo.", "erro");
+    renderPainelBloqueios();
+  });
+}
+function renderPainelBloqueios(){
+  if(!MODO_PAINEL || !painel.usuario) return;
+  var box = $("painelCalendario");
+  var hoje = new Date();
+  var hojeZerado = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  var lim = calLimites();
+  if(painel.mes < lim.min) painel.mes = new Date(lim.min);
+  if(painel.mes > lim.max) painel.mes = new Date(lim.max);
+  var ano = painel.mes.getFullYear(), mes = painel.mes.getMonth();
+
+  box.innerHTML = "";
+  var head = document.createElement("div"); head.className = "cal-head";
+  var btnPrev = document.createElement("button");
+  btnPrev.type = "button"; btnPrev.className = "cal-nav";
+  btnPrev.disabled = painel.mes <= lim.min;
+  btnPrev.setAttribute("aria-label", "Mês anterior");
+  btnPrev.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  btnPrev.addEventListener("click", function(){
+    painel.mes = new Date(ano, mes - 1, 1); renderPainelBloqueios();
+  });
+  var titulo = document.createElement("div"); titulo.className = "cal-title";
+  titulo.innerHTML = '<span class="mes"><em>' + MESES[mes] + '</em></span><span class="ano">' + ano + "</span>";
+  var btnNext = document.createElement("button");
+  btnNext.type = "button"; btnNext.className = "cal-nav";
+  btnNext.disabled = painel.mes >= lim.max;
+  btnNext.setAttribute("aria-label", "Próximo mês");
+  btnNext.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  btnNext.addEventListener("click", function(){
+    painel.mes = new Date(ano, mes + 1, 1); renderPainelBloqueios();
+  });
+  head.appendChild(btnPrev); head.appendChild(titulo); head.appendChild(btnNext);
+  box.appendChild(head);
+
+  var week = document.createElement("div"); week.className = "cal-week";
+  ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach(function(w, i){
+    var s = document.createElement("span");
+    if(i === 6) s.className = "dom";
+    s.textContent = w;
+    week.appendChild(s);
+  });
+  box.appendChild(week);
+
+  var grid = document.createElement("div"); grid.className = "cal-grid";
+  var vazios = (new Date(ano, mes, 1).getDay() + 6) % 7;
+  for(var v = 0; v < vazios; v++){
+    var espaco = document.createElement("span");
+    espaco.className = "cal-day vazio";
+    espaco.setAttribute("aria-hidden", "true");
+    grid.appendChild(espaco);
+  }
+  var ultimoDia = new Date(ano, mes + 1, 0).getDate();
+  for(var dia = 1; dia <= ultimoDia; dia++){
+    (function(d){
+      var passado = d < hojeZerado;
+      var domingo = d.getDay() === 0;
+      var chave = dataChave(d);
+      var inteiro = diaInteiroBloqueado(d);
+      var temFolga = bloqueiosFolgaDoDia(chave).length > 0;
+      var sel = mesmoDia(painel.diaSel, d);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cal-day" + (!passado && !domingo && !inteiro ? " disponivel" : "") +
+        (passado ? " passado" : "") + (domingo && !passado ? " domingo" : "") +
+        (inteiro ? " bloqueado" : "") + (temFolga && !inteiro ? " tem-bloqueio" : "") +
+        (mesmoDia(d, hoje) && !inteiro ? " hoje" : "") + (sel ? " sel" : "");
+      b.textContent = d.getDate();
+      b.disabled = passado || domingo;
+      b.setAttribute("aria-pressed", sel ? "true" : "false");
+      b.setAttribute("aria-label", cap(diaTxt(d)) +
+        (inteiro ? " — dia bloqueado" : (temFolga ? " — com horários bloqueados" : "")) +
+        (domingo ? " — fechado" : ""));
+      b.addEventListener("click", function(){
+        painel.diaSel = d;
+        renderPainelBloqueios();
+      });
+      grid.appendChild(b);
+    })(new Date(ano, mes, dia));
+  }
+  box.appendChild(grid);
+
+  var legend = document.createElement("div"); legend.className = "cal-legend";
+  legend.innerHTML =
+    '<span><i class="lg-disp"></i>Livre</span>' +
+    '<span><i class="lg-bloq"></i>Dia bloqueado</span>' +
+    '<span><i class="lg-sel"></i>Escolhido</span>';
+  box.appendChild(legend);
+
+  renderPainelDiaDetalhe();
+}
+function renderPainelDiaDetalhe(){
+  var box = $("painelDiaDetalhe");
+  var d = painel.diaSel;
+  var chave = dataChave(d);
+  var hoje = new Date();
+  var ehHoje = mesmoDia(d, hoje);
+  var inteiro = diaInteiroBloqueado(d);
+  var folgas = bloqueiosFolgaDoDia(chave);
+
+  box.innerHTML = "";
+  var titulo = document.createElement("h3");
+  titulo.innerHTML = "<span>" + cap(diaTxt(d)) + "</span>" + (ehHoje ? " (hoje)" : "");
+  box.appendChild(titulo);
+  var dica = document.createElement("p"); dica.className = "dica";
+  dica.textContent = inteiro
+    ? "Este dia está bloqueado: nenhuma cliente consegue marcar. Toque em liberar para voltar ao normal."
+    : "Bloqueie o dia inteiro ou toque nos horários para bloquear e liberar um por um.";
+  box.appendChild(dica);
+
+  var btnDia = document.createElement("button");
+  btnDia.type = "button";
+  btnDia.className = "btn-dia-inteiro" + (inteiro ? " liberar" : "");
+  btnDia.disabled = painel.salvando;
+  btnDia.textContent = painel.salvando ? "Salvando…" :
+    (inteiro ? "Liberar este dia" : "Bloquear o dia inteiro");
+  btnDia.addEventListener("click", function(){
+    if(!fbDb) return;
+    if(inteiro){
+      var lote = fbDb.batch();
+      folgas.filter(function(b){ return b.diaInteiro; })
+        .forEach(function(b){ lote.delete(fbDb.collection("bloqueios").doc(b.id)); });
+      painelSalvar(lote.commit(), "Dia liberado. As clientes já podem marcar.");
+    } else {
+      painelSalvar(fbDb.collection("bloqueios").add({
+        tipo: "folga", data: chave, inicio: 0, fim: 1440, diaInteiro: true
+      }), "Dia bloqueado. Nenhuma cliente consegue marcar neste dia.");
+    }
+  });
+  box.appendChild(btnDia);
+
+  if(inteiro) return;
+
+  var grade = document.createElement("div"); grade.className = "bloq-horas";
+  var restantesLivres = [];
+  for(var h = CONFIG.abertura; h < CONFIG.fechamento; h++){
+    (function(hora){
+      var inicioMin = hora * 60, fimMin = inicioMin + 60;
+      var passou = ehHoje && hora <= hoje.getHours();
+      var agendado = agendamentoNoHorario(chave, inicioMin, fimMin);
+      var folgaDocs = folgas.filter(function(b){
+        return !b.diaInteiro && typeof b.inicio === "number" &&
+          inicioMin < b.fim && b.inicio < fimMin;
+      });
+      var ehFolga = folgaDocs.length > 0;
+      if(ehHoje && !passou && !agendado && !ehFolga) restantesLivres.push(hora);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "bloq-hora" + (agendado ? " agendado" : (ehFolga ? " folga" : "")) +
+        (passou && !agendado && !ehFolga ? " passado" : "");
+      var rotulo = agendado ? "Agendado" : (ehFolga ? "Bloqueado" : (passou ? "Já passou" : "Livre"));
+      b.innerHTML = '<span class="t-h">' + horaTxt(hora) + "</span><small>" + rotulo + "</small>";
+      b.disabled = painel.salvando || agendado || (passou && !ehFolga);
+      b.setAttribute("aria-label", horaTxt(hora) + ", " + rotulo.toLowerCase() +
+        (agendado ? "" : (ehFolga ? ". Toque para liberar" : ". Toque para bloquear")));
+      b.addEventListener("click", function(){
+        if(!fbDb) return;
+        if(ehFolga){
+          var lote = fbDb.batch();
+          folgaDocs.forEach(function(doc){ lote.delete(fbDb.collection("bloqueios").doc(doc.id)); });
+          painelSalvar(lote.commit(), "Horário das " + horaTxt(hora) + " liberado.");
+        } else {
+          painelSalvar(fbDb.collection("bloqueios").add({
+            tipo: "folga", data: chave, inicio: inicioMin, fim: fimMin, diaInteiro: false
+          }), "Horário das " + horaTxt(hora) + " bloqueado.");
+        }
+      });
+      grade.appendChild(b);
+    })(h);
+  }
+  box.appendChild(grade);
+
+  if(ehHoje && restantesLivres.length){
+    var btnResto = document.createElement("button");
+    btnResto.type = "button";
+    btnResto.className = "btn-resto";
+    btnResto.disabled = painel.salvando;
+    btnResto.textContent = "Bloquear o restante de hoje (imprevisto)";
+    btnResto.addEventListener("click", function(){
+      if(!fbDb) return;
+      var lote = fbDb.batch();
+      restantesLivres.forEach(function(hora){
+        lote.set(fbDb.collection("bloqueios").doc(), {
+          tipo: "folga", data: chave, inicio: hora * 60, fim: hora * 60 + 60, diaInteiro: false
+        });
+      });
+      painelSalvar(lote.commit(), "Restante de hoje bloqueado. Quem já tinha horário marcado continua na lista de agendamentos.");
+    });
+    box.appendChild(btnResto);
+  }
+}
+
+function iniciarPainel(){
+  document.body.classList.add("painel-mode");
+  $("painel").hidden = false;
+  document.title = "Painel da Mayara — Mayara Lima Nails";
+  $("tabAgendamentos").addEventListener("click", function(){ mostrarAbaPainel("agendamentos"); });
+  $("tabBloqueios").addEventListener("click", function(){ mostrarAbaPainel("bloqueios"); });
+  $("btnSair").addEventListener("click", function(){
+    if(fbAuth) fbAuth.signOut();
+  });
+  $("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var erro = $("loginErro");
+    erro.classList.remove("show");
+    if(!fbAuth){
+      erro.textContent = "O painel está indisponível no momento. Confira a conexão e recarregue a página.";
+      erro.classList.add("show");
+      return;
+    }
+    var btn = $("btnEntrar");
+    btn.disabled = true;
+    btn.textContent = "Entrando…";
+    fbAuth.signInWithEmailAndPassword(
+      $("loginEmail").value.trim(), $("loginSenha").value
+    ).catch(function(err){
+      erro.textContent = erroAuthTexto(err);
+      erro.classList.add("show");
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = "Entrar";
+    });
+  });
+  if(!fbAuth){
+    var erro = $("loginErro");
+    erro.textContent = "O painel está indisponível no momento. Confira a conexão e recarregue a página.";
+    erro.classList.add("show");
+    return;
+  }
+  fbAuth.onAuthStateChanged(function(usuario){
+    painel.usuario = usuario;
+    $("painelLogin").hidden = !!usuario;
+    $("painelApp").hidden = !usuario;
+    if(usuario){
+      $("painelEmail").textContent = usuario.email || "";
+      ouvirBloqueios();
+      ouvirAgendamentos();
+      renderPainelAgendamentos();
+      if(painel.aba === "bloqueios") renderPainelBloqueios();
+    } else {
+      if(painel.pararAgendamentos){ painel.pararAgendamentos(); painel.pararAgendamentos = null; }
+      painel.agendamentos = [];
+      painel.agendamentosCarregados = false;
+      painel.confirmarCancelarId = null;
+      $("loginSenha").value = "";
+    }
+  });
+}
+
 /* ---------- Início ---------- */
 if(MODO_TESTE){
   $("testeBadge").classList.add("show");
@@ -1047,10 +1858,15 @@ if(MODO_TESTE){
   $("reviewNote").textContent = "Ao marcar, abrimos o WhatsApp do número de teste com a mensagem já montada. É só enviar para ver como o agendamento chega.";
   $("successSub").textContent = "Teste pronto: o horário já apareceria como marcado. Envie a mensagem abaixo para o número de teste e veja como chega.";
 }
-renderServicos();
-renderCalendario();
-renderTimes();
-goTo(1);
+ouvirBloqueios();
+if(MODO_PAINEL){
+  iniciarPainel();
+} else {
+  renderServicos();
+  renderCalendario();
+  renderTimes();
+  goTo(1);
+}
 </script>
 </body>
 </html>
